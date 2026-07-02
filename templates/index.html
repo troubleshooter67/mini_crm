@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оставить заявку</title>
+    <!-- Подключаем Tailwind CSS через CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 flex items-center justify-center min-h-screen p-4">
+
+    <div class="bg-white p-8 rounded-xl shadow-md max-w-md w-full border border-gray-100">
+        <h2 class="text-2xl font-bold mb-6 text-gray-800 text-center">Оставить заявку на услугу</h2>
+
+        <!-- Вывод сообщений (успех / ошибка) -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="mb-4 p-4 rounded text-sm {% if category == 'success' %} bg-green-100 text-green-700 {% else %} bg-red-100 text-red-700 {% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form action="/" method="POST" class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Ваше имя *</label>
+                <input type="text" name="name" required placeholder="Иван Иванов" 
+                       class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none transition">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Номер телефона *</label>
+                <input type="tel" name="phone" required placeholder="+7 (707) 123-4567" 
+                       class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none transition">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Тип услуги *</label>
+                <select name="service" required 
+                        class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-white transition">
+                    <option value="" disabled selected>Выберите услугу</option>
+                    <option value="Консультация">Консультация</option>
+                    <option value="Разработка ПО">Разработка ПО</option>
+                    <option value="Аудит безопасности">Аудит безопасности</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Комментарий к заявке</label>
+                <textarea name="comment" rows="3" placeholder="Опишите ваши пожелания..." 
+                          class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none transition"></textarea>
+            </div>
+
+            <button type="submit" 
+                    class="w-full bg-blue-600 text-white font-semibold py-3 px-4 rounded-lg hover:bg-blue-700 transition">
+                Отправить заявку
+            </button>
+        </form>
+        
+        <div class="mt-6 text-center">
+            <a href="/admin" class="text-sm text-blue-500 hover:underline">Войти в панель администратора</a>
+        </div>
+    </div>
+
+</body>
+</html>
